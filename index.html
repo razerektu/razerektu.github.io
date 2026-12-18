@@ -26,9 +26,18 @@ iframe.addEventListener('load',()=>{
       align-items:center!important;
       justify-content:center!important;
       padding:72px 0!important;
-      background:#000!important;
+      background:#020912 url('TronCityBackground1.png') center 52% / cover no-repeat!important;
+      position:relative!important;
+      isolation:isolate!important;
     }
-    .hero:before{background:#000!important}
+    .hero:before{
+      content:""!important;
+      position:absolute!important;
+      inset:0!important;
+      z-index:-1!important;
+      background:linear-gradient(180deg,rgba(0,5,12,.48) 0%,rgba(0,5,12,.30) 48%,rgba(0,5,12,.62) 100%)!important;
+      pointer-events:none!important;
+    }
     .hero-atmosphere,.hero-car{display:none!important}
     .hero-content{
       width:min(900px,calc(100% - 40px))!important;
