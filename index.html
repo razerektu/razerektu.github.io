@@ -50,6 +50,7 @@ iframe.addEventListener('load',()=>{
       inset:0!important;
       z-index:0!important;
       background:
+        radial-gradient(ellipse at 50% 48%,rgba(0,0,0,.98) 0%,rgba(0,0,0,.86) 34%,rgba(0,0,0,.34) 58%,transparent 78%),
         radial-gradient(ellipse at 18% 100%,rgba(34,116,166,.18) 0%,transparent 42%),
         radial-gradient(ellipse at 82% 100%,rgba(72,146,190,.16) 0%,transparent 42%),
         radial-gradient(ellipse at 50% 100%,rgba(118,190,225,.12) 0%,transparent 54%),
@@ -68,6 +69,11 @@ iframe.addEventListener('load',()=>{
     #rocketleague .logo-stage{
       -webkit-box-reflect:below 7px
         linear-gradient(to bottom,rgba(210,238,255,.16) 0%,rgba(120,190,225,.07) 28%,transparent 76%)!important;
+    }
+    /* Mirror the rank-card grid softly onto the showroom floor */
+    #rocketleague .grid{
+      -webkit-box-reflect:below 8px
+        linear-gradient(to bottom,rgba(210,238,255,.13) 0%,rgba(120,190,225,.055) 30%,transparent 78%)!important;
     }
     /* Floor lighting stays low and feathered, with no visible horizon band */
     #rocketleague.raze-ranks-stage:after{
