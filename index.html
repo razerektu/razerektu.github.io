@@ -46,10 +46,18 @@ iframe.addEventListener('load',()=>{
       text-align:center!important;
     }
     .hero h1{
-      font-family:'DESIGNER',Orbitron,sans-serif!important;
-      margin:0 0 28px!important;
-      font-size:clamp(54px,9vw,108px)!important;
-      line-height:1.02!important;
+      width:min(900px,90vw)!important;
+      height:clamp(120px,17vw,205px)!important;
+      margin:0 auto 28px!important;
+      overflow:hidden!important;
+      line-height:0!important;
+    }
+    .hero h1 .hero-wordmark{
+      display:block!important;
+      width:100%!important;
+      height:100%!important;
+      object-fit:cover!important;
+      object-position:center 42%!important;
     }
     .hero h1:after{content:none!important;display:none!important}
     .hero p{
@@ -170,7 +178,7 @@ iframe.addEventListener('load',()=>{
   if(hero){
     hero.querySelector('.eyebrow')?.remove();
     const heading=hero.querySelector('h1');
-    if(heading) heading.innerHTML='I\'m <span class="glow">RaZe.</span>';
+    if(heading) heading.innerHTML='<img class="hero-wordmark" src="I%27m%20RaZe.png" alt="I\'m RaZe." />';
     const intro=hero.querySelector('p');
     if(intro) intro.innerHTML='Streamer, content creator, and the founder of the best community on the grid.';
     hero.querySelector('.buttons')?.remove();
