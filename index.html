@@ -91,7 +91,18 @@ iframe.addEventListener('load',()=>{
       pointer-events:none!important;
       z-index:0!important;
     }
-    #rocketleague .ranks-grid-wrap>.grid{position:relative!important;z-index:1!important}
+    #rocketleague .ranks-grid-wrap>.grid:not(.ranks-grid-reflection){
+      position:relative!important;
+      z-index:1!important;
+    }
+    #rocketleague .ranks-grid-wrap>.ranks-grid-reflection{
+      position:absolute!important;
+      top:calc(100% + 7px)!important;
+      left:0!important;
+      width:100%!important;
+      margin:0!important;
+      z-index:0!important;
+    }
     /* Floor lighting stays low and feathered, with no visible horizon band */
     #rocketleague.raze-ranks-stage:after{
       content:""!important;
