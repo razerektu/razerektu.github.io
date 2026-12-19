@@ -328,13 +328,17 @@ iframe.addEventListener('load',()=>{
         if(!card)continue;
         const rank=card.querySelector('#'+id);
         const mmr=card.querySelector('[id^="mmr-"]');
-        if(rank)rank.textContent=peakData[mode].rank;
-        if(mmr)mmr.textContent=peakData[mode].mmr;
+        if(rank && rank.textContent!==peakData[mode].rank)rank.textContent=peakData[mode].rank;
+        if(mmr && mmr.textContent!==peakData[mode].mmr)mmr.textContent=peakData[mode].mmr;
         const small=card.querySelector('small');
-        if(small && mode==='Heatseeker')small.innerHTML='Heatseeker • <span>695</span> MMR';
+        if(small && mode==='Heatseeker' && !small.textContent.includes('Heatseeker')){
+          small.innerHTML='Heatseeker • <span>695</span> MMR';
+        }
       }
       const lead=ranksSection.querySelector('.lead');
-      if(lead)lead.textContent='Career-best finishes across eight competitive playlists.';
+      if(lead && lead.textContent!=='Career-best finishes across eight competitive playlists.') {
+        lead.textContent='Career-best finishes across eight competitive playlists.';
+      }
     };
     applyPeakData();
     if(!ranksSection.dataset.peakObserver){
