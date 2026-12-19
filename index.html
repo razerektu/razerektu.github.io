@@ -70,11 +70,28 @@ iframe.addEventListener('load',()=>{
       -webkit-box-reflect:below 7px
         linear-gradient(to bottom,rgba(210,238,255,.16) 0%,rgba(120,190,225,.07) 28%,transparent 76%)!important;
     }
-    /* Mirror the rank-card grid softly onto the showroom floor */
-    #rocketleague .grid{
-      -webkit-box-reflect:below 8px
-        linear-gradient(to bottom,rgba(210,238,255,.13) 0%,rgba(120,190,225,.055) 30%,transparent 78%)!important;
+    /* A bounded, fading mirror copy keeps the rank reflection inside the section */
+    #rocketleague.raze-ranks-stage{overflow:hidden!important}
+    #rocketleague .ranks-grid-wrap{
+      position:relative!important;
+      overflow:visible!important;
     }
+    #rocketleague .ranks-grid-reflection{
+      position:absolute!important;
+      top:calc(100% + 7px)!important;
+      left:0!important;
+      width:100%!important;
+      height:auto!important;
+      transform:scaleY(-.34)!important;
+      transform-origin:top center!important;
+      opacity:.22!important;
+      filter:blur(.55px)!important;
+      -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.36) 0%,rgba(0,0,0,.12) 48%,transparent 82%)!important;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.36) 0%,rgba(0,0,0,.12) 48%,transparent 82%)!important;
+      pointer-events:none!important;
+      z-index:0!important;
+    }
+    #rocketleague .ranks-grid-wrap>.grid{position:relative!important;z-index:1!important}
     /* Floor lighting stays low and feathered, with no visible horizon band */
     #rocketleague.raze-ranks-stage:after{
       content:""!important;
@@ -279,6 +296,16 @@ iframe.addEventListener('load',()=>{
     ranksSection.classList.add('raze-ranks-stage');
     const profileLabel=ranksSection.querySelector('.section-tag');
     if(profileLabel) profileLabel.textContent='ALL-TIME PEAKS';
+    const rankGrid=ranksSection.querySelector('.grid');
+    if(rankGrid && !ranksSection.querySelector('.ranks-grid-reflection')){
+      const gridWrap=rankGrid.parentElement;
+      gridWrap.classList.add('ranks-grid-wrap');
+      const reflection=rankGrid.cloneNode(true);
+      reflection.classList.add('ranks-grid-reflection');
+      reflection.setAttribute('aria-hidden','true');
+      reflection.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      gridWrap.appendChild(reflection);
+    }
     if(!ranksSection.querySelector('.ranks-car-left')){
       const left=d.createElement('img');
       left.className='ranks-car ranks-car-left';
