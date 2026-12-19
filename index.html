@@ -50,23 +50,14 @@ iframe.addEventListener('load',()=>{
       inset:0!important;
       z-index:0!important;
       background:
-        radial-gradient(ellipse at 50% 100%,rgba(25,68,96,.20),transparent 58%),
-        linear-gradient(180deg,#020304 0%,#030609 68%,#070d12 100%)!important;
+        radial-gradient(ellipse at 50% 112%,rgba(35,83,112,.16) 0%,rgba(13,35,49,.08) 34%,transparent 70%),
+        radial-gradient(ellipse at 50% 100%,rgba(12,30,43,.10),transparent 78%),
+        linear-gradient(180deg,#020304 0%,#020405 100%)!important;
       pointer-events:none!important;
     }
     #rocketleague.raze-ranks-stage:after{
-      content:""!important;
-      position:absolute!important;
-      left:0!important;
-      right:0!important;
-      bottom:0!important;
-      height:27%!important;
-      z-index:0!important;
-      background:
-        linear-gradient(180deg,transparent 0%,rgba(12,28,39,.10) 20%,rgba(35,74,96,.15) 52%,rgba(0,0,0,.18) 100%),
-        radial-gradient(ellipse at 50% 18%,rgba(156,220,255,.18),transparent 66%)!important;
-      border-top:1px solid rgba(105,170,205,.10)!important;
-      pointer-events:none!important;
+      content:none!important;
+      display:none!important;
     }
     #rocketleague.raze-ranks-stage>.wrap{
       position:relative!important;
@@ -80,7 +71,9 @@ iframe.addEventListener('load',()=>{
       max-height:56%!important;
       object-fit:contain!important;
       opacity:.82!important;
-      filter:brightness(.82) contrast(1.12) drop-shadow(0 12px 24px rgba(0,0,0,.85))!important;
+      mix-blend-mode:screen!important;
+      background:transparent!important;
+      filter:brightness(.92) contrast(1.16) drop-shadow(0 12px 24px rgba(0,0,0,.55))!important;
       pointer-events:none!important;
       user-select:none!important;
     }
