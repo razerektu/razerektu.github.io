@@ -307,6 +307,40 @@ iframe.addEventListener('load',()=>{
     ranksSection.classList.add('raze-ranks-stage');
     const profileLabel=ranksSection.querySelector('.section-tag');
     if(profileLabel) profileLabel.textContent='ALL-TIME PEAKS';
+    const peakData={
+      '2v2':{rank:'Grand Champion II Div II',mmr:'1,619'},
+      'Hoops':{rank:'Grand Champion II Div IV',mmr:'1,185'},
+      'Rumble':{rank:'Grand Champion I Div I',mmr:'1,200'},
+      'Snow Day':{rank:'Grand Champion I Div II',mmr:'1,105'},
+      'Dropshot':{rank:'Grand Champion I Div II',mmr:'1,069'},
+      '3v3':{rank:'Champion III Div I',mmr:'1,332'},
+      '1v1':{rank:'Champion I Div I',mmr:'998'},
+      'Heatseeker':{rank:'Platinum II Div II',mmr:'695'}
+    };
+    const peakMap={
+      'rank-2v2':'2v2','rank-hoops':'Hoops','rank-rumble':'Rumble',
+      'rank-snow-day':'Snow Day','rank-dropshot':'Dropshot',
+      'rank-3v3':'3v3','rank-1v1':'1v1','rank-4v4':'Heatseeker'
+    };
+    const applyPeakData=()=>{
+      for(const [id,mode] of Object.entries(peakMap)){
+        const card=ranksSection.querySelector('#'+id)?.closest('.card');
+        if(!card)continue;
+        const rank=card.querySelector('#'+id);
+        const mmr=card.querySelector('[id^="mmr-"]');
+        if(rank)rank.textContent=peakData[mode].rank;
+        if(mmr)mmr.textContent=peakData[mode].mmr;
+        const small=card.querySelector('small');
+        if(small && mode==='Heatseeker')small.innerHTML='Heatseeker • <span>695</span> MMR';
+      }
+      const lead=ranksSection.querySelector('.lead');
+      if(lead)lead.textContent='Career-best finishes across eight competitive playlists.';
+    };
+    applyPeakData();
+    if(!ranksSection.dataset.peakObserver){
+      new MutationObserver(applyPeakData).observe(ranksSection,{subtree:true,childList:true,characterData:true});
+      ranksSection.dataset.peakObserver='true';
+    }
     const rankGrid=ranksSection.querySelector('.grid');
     if(rankGrid && !ranksSection.querySelector('.ranks-grid-reflection')){
       const gridWrap=rankGrid.parentElement;
