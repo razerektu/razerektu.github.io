@@ -42,14 +42,30 @@ iframe.addEventListener('load',()=>{
       position:relative!important;
       isolation:isolate!important;
       overflow:hidden!important;
-      background:#020912 url('TronCityBackground1.png') center center / cover no-repeat!important;
+      background:#020304!important;
     }
     #rocketleague.raze-ranks-stage:before{
       content:""!important;
       position:absolute!important;
       inset:0!important;
       z-index:0!important;
-      background:linear-gradient(90deg,rgba(0,3,9,.88) 0%,rgba(0,4,12,.72) 24%,rgba(0,4,12,.70) 76%,rgba(0,3,9,.88) 100%),linear-gradient(180deg,rgba(0,3,9,.76),rgba(0,3,9,.56) 48%,rgba(0,3,9,.82))!important;
+      background:
+        radial-gradient(ellipse at 50% 100%,rgba(25,68,96,.20),transparent 58%),
+        linear-gradient(180deg,#020304 0%,#030609 68%,#070d12 100%)!important;
+      pointer-events:none!important;
+    }
+    #rocketleague.raze-ranks-stage:after{
+      content:""!important;
+      position:absolute!important;
+      left:0!important;
+      right:0!important;
+      bottom:0!important;
+      height:27%!important;
+      z-index:0!important;
+      background:
+        linear-gradient(180deg,transparent 0%,rgba(12,28,39,.10) 20%,rgba(35,74,96,.15) 52%,rgba(0,0,0,.18) 100%),
+        radial-gradient(ellipse at 50% 18%,rgba(156,220,255,.18),transparent 66%)!important;
+      border-top:1px solid rgba(105,170,205,.10)!important;
       pointer-events:none!important;
     }
     #rocketleague.raze-ranks-stage>.wrap{
