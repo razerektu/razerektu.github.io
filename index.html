@@ -38,6 +38,47 @@ iframe.addEventListener('load',()=>{
       background:linear-gradient(180deg,rgba(0,2,7,.82) 0%,rgba(0,2,7,.74) 48%,rgba(0,2,7,.88) 100%)!important;
       pointer-events:none!important;
     }
+    #rocketleague.raze-ranks-stage{
+      position:relative!important;
+      isolation:isolate!important;
+      overflow:hidden!important;
+      background:#020912 url('TronCityBackground1.png') center center / cover no-repeat!important;
+    }
+    #rocketleague.raze-ranks-stage:before{
+      content:""!important;
+      position:absolute!important;
+      inset:0!important;
+      z-index:0!important;
+      background:linear-gradient(90deg,rgba(0,3,9,.88) 0%,rgba(0,4,12,.72) 24%,rgba(0,4,12,.70) 76%,rgba(0,3,9,.88) 100%),linear-gradient(180deg,rgba(0,3,9,.76),rgba(0,3,9,.56) 48%,rgba(0,3,9,.82))!important;
+      pointer-events:none!important;
+    }
+    #rocketleague.raze-ranks-stage>.wrap{
+      position:relative!important;
+      z-index:2!important;
+    }
+    #rocketleague .ranks-car{
+      position:absolute!important;
+      z-index:1!important;
+      bottom:5%!important;
+      width:min(31vw,560px)!important;
+      max-height:56%!important;
+      object-fit:contain!important;
+      opacity:.82!important;
+      filter:brightness(.82) contrast(1.12) drop-shadow(0 12px 24px rgba(0,0,0,.85))!important;
+      pointer-events:none!important;
+      user-select:none!important;
+    }
+    #rocketleague .ranks-car-left{left:-2vw!important}
+    #rocketleague .ranks-car-right{right:-2vw!important;transform:scaleX(-1)!important}
+    @media(max-width:1100px){
+      #rocketleague .ranks-car{width:34vw!important;opacity:.30!important}
+    }
+    @media(max-width:760px){
+      #rocketleague .ranks-car{display:none!important}
+      #rocketleague.raze-ranks-stage:before{
+        background:linear-gradient(180deg,rgba(0,3,9,.84),rgba(0,3,9,.76))!important;
+      }
+    }
     .hero-atmosphere,.hero-car{display:none!important}
     .hero-content{
       width:min(900px,calc(100% - 40px))!important;
@@ -194,6 +235,25 @@ iframe.addEventListener('load',()=>{
       hero.querySelector('.hero-content')?.appendChild(community);
     }
     community.innerHTML='<h2 class="hero-community-title">This is my community.</h2><a class="hero-community-button" href="https://discord.gg/Z4XRezmNnN" target="_blank" rel="noopener">JOIN THE DISCORD</a>';
+  }
+
+  /* Rocket League profile: inward-facing cars over the Tron City environment */
+  const ranksSection=d.querySelector('#rocketleague');
+  if(ranksSection){
+    ranksSection.classList.add('raze-ranks-stage');
+    if(!ranksSection.querySelector('.ranks-car-left')){
+      const left=d.createElement('img');
+      left.className='ranks-car ranks-car-left';
+      left.src='hero-car-left.png';
+      left.alt='';
+      left.setAttribute('aria-hidden','true');
+      const right=d.createElement('img');
+      right.className='ranks-car ranks-car-right';
+      right.src='hero-car-right.png';
+      right.alt='';
+      right.setAttribute('aria-hidden','true');
+      ranksSection.prepend(left,right);
+    }
   }
 
   const icons={
