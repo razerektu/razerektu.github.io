@@ -277,6 +277,8 @@ iframe.addEventListener('load',()=>{
   const ranksSection=d.querySelector('#rocketleague');
   if(ranksSection){
     ranksSection.classList.add('raze-ranks-stage');
+    const profileLabel=ranksSection.querySelector('.section-tag');
+    if(profileLabel) profileLabel.textContent='ALL-TIME PEAKS';
     if(!ranksSection.querySelector('.ranks-car-left')){
       const left=d.createElement('img');
       left.className='ranks-car ranks-car-left';
