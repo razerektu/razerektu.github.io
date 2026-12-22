@@ -275,7 +275,9 @@ iframe.addEventListener('load',()=>{
       background:linear-gradient(135deg,rgba(7,18,31,.97),rgba(3,9,16,.98))!important;
     }
 
+    /* Keep the mobile hero focused: hide the top navigation strip on small screens */
     @media(max-width:700px){
+      body>nav{display:none!important}
       #socials .social-logo{width:58px;height:58px;right:16px}
       #socials .social{padding-right:92px}
     }
