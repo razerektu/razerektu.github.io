@@ -315,7 +315,31 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 #minecraft .minecraft-copy .btn { letter-spacing: .18em !important; }
 </style>
 <style id="raze-itemshop-styles">
-#rocketleague-shop{background:radial-gradient(ellipse at 50% 0%,rgba(0,126,180,.14),transparent 55%),linear-gradient(180deg,#03080d,#020406)}
+#rocketleague-shop{
+  position:relative;
+  isolation:isolate;
+  background-color:#02070c;
+  background-image:
+    radial-gradient(ellipse at 50% 8%,rgba(0,145,190,.13),transparent 48%),
+    radial-gradient(ellipse at 8% 48%,rgba(0,105,145,.055),transparent 34%),
+    radial-gradient(ellipse at 92% 72%,rgba(0,105,145,.05),transparent 36%),
+    repeating-linear-gradient(90deg,rgba(35,145,180,.022) 0,rgba(35,145,180,.022) 1px,transparent 1px,transparent 118px),
+    repeating-linear-gradient(0deg,rgba(35,145,180,.016) 0,rgba(35,145,180,.016) 1px,transparent 1px,transparent 118px),
+    linear-gradient(180deg,#030a10,#020609 62%,#020406);
+}
+#rocketleague-shop .shop-section{
+  position:relative;
+  isolation:isolate;
+}
+#rocketleague-shop .shop-section::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-12px -10px 8px;
+  border-radius:12px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,145,190,.055),transparent 72%);
+}
 #rocketleague-shop > .wrap{width:min(1480px,calc(100% - 64px))}
 #rocketleague-shop h2 {
   font-family: 'PirulenRG', 'PirulenCustom', Orbitron, sans-serif !important;
