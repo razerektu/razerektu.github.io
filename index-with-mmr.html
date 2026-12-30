@@ -679,8 +679,8 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
  post("/stats/view",{});
  const ping=()=>post("/stats/ping",{visitor});
  ping();refresh();
- setInterval(ping,45000);
- setInterval(refresh,20000);
+ setInterval(ping,3600000);
+ setInterval(refresh,3600000);
 })();
 </script>
 <script id="raze-video-loader">
