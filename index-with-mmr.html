@@ -314,9 +314,27 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 #rlbs .rlbs-custom-bot strong { letter-spacing: .10em !important; }
 #minecraft .minecraft-copy .btn { letter-spacing: .18em !important; }
 </style>
+<style id="raze-itemshop-styles">
+#rocketleague-shop{background:radial-gradient(ellipse at 50% 0%,rgba(0,126,180,.14),transparent 55%),linear-gradient(180deg,#03080d,#020406)}
+.shop-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.shop-tools input,.shop-tools button{font:600 15px Rajdhani,sans-serif;color:#eafaff;background:#07131d;border:1px solid #1d5268;border-radius:7px;padding:11px 14px}
+.shop-tools button{cursor:pointer;background:#062333;color:#00e5ff}
+#shop-status{color:#91aabd;font-size:15px;margin:16px 0}
+.shop-section{margin-top:32px}.shop-section h3{font:700 21px Orbitron,sans-serif;letter-spacing:.06em;color:#dff8ff;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #17445b}
+.shop-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}
+.shop-item{position:relative;min-width:0;border:1px solid #18394d;border-radius:11px;overflow:hidden;background:linear-gradient(155deg,#0b1824,#04090f)}
+.shop-item:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--rarity,#7ba9bf)}
+.shop-item img{display:block;width:100%;height:145px;object-fit:contain;padding:12px;background:radial-gradient(ellipse at 50% 65%,#17354a77,transparent 68%)}
+.shop-item-copy{padding:12px 13px 14px}.shop-item-name{font:700 14px Orbitron,sans-serif;line-height:1.35;color:#f2fbff;min-height:38px}
+.shop-item-meta{font-size:13px;color:#8eaabd;margin-top:6px}.shop-item-price{font:700 17px Rajdhani,sans-serif;color:#00e5ff;margin-top:7px}
+.shop-item-badge{position:absolute;top:10px;left:10px;padding:4px 7px;border-radius:4px;background:#00d9ff;color:#001018;font:800 10px Orbitron,sans-serif}
+.shop-paint{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;border:1px solid #ffffff55;vertical-align:middle}
+.shop-credit{display:flex;justify-content:flex-end;margin-top:20px;font-size:13px;color:#7f9aab}.shop-credit a{color:#00dfff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){#rocketleague-shop{padding:70px 0}.shop-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shop-item img{height:118px;padding:8px}.shop-item-copy{padding:10px}.shop-item-name{font-size:12px}}
+</style>
 </head>
 <body>
-<nav><div class="wrap nav"><a class="brand" href="#"><span>RAZE</span>REKTU</a><div class="navlinks"><a href="#rocketleague">ROCKET LEAGUE</a><a href="#rlbs">RLBS</a><a href="#minecraft">MINECRAFT</a><a href="#socials">FIND RAZE</a></div></div></nav>
+<nav><div class="wrap nav"><a class="brand" href="#"><span>RAZE</span>REKTU</a><div class="navlinks"><a href="#rocketleague">ROCKET LEAGUE</a><a href="#rocketleague-shop">ITEM SHOP</a><a href="#rlbs">RLBS</a><a href="#minecraft">MINECRAFT</a><a href="#socials">FIND RAZE</a></div></div></nav>
 
 <header class="hero">
 <div class="hero-atmosphere" aria-hidden="true"></div>
@@ -348,6 +366,13 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 </div></div></div>
 </div></section>
 
+<section id="rocketleague-shop"><div class="wrap">
+<span class="section-tag">DAILY ROTATION • LIVE DATA</span><h2>Rocket League Item Shop</h2>
+<p class="lead">Browse the current rotation or revisit a previous shop date.</p>
+<div class="shop-tools"><button type="button" id="shop-today">TODAY'S SHOP</button><input type="date" id="shop-date" aria-label="Choose a shop date" min="2026-09-23"><button type="button" id="shop-load-date">VIEW DATE</button></div>
+<p id="shop-status" role="status">The Item Shop is getting ready…</p><div id="shop-content"></div>
+<div class="shop-credit">Shop data provided by&nbsp;<a href="https://itemshop.gg/rocket-league" target="_blank" rel="noopener">itemshop.gg</a></div>
+</div></section>
 
 <section id="rlbs" class="rlbs-section">
   <div class="rlbs-backdrop" aria-hidden="true"></div>
@@ -500,5 +525,32 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 })();
 </script>
 
+<script id="raze-itemshop-script">
+(()=>{
+ const WORKER_URL="https://YOUR-ITEMSHOP-WORKER.workers.dev";
+ const status=document.getElementById("shop-status"),content=document.getElementById("shop-content"),dateInput=document.getElementById("shop-date");
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const localDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ async function load(date){
+  if(WORKER_URL.includes("YOUR-ITEMSHOP-WORKER")){status.textContent="Shop layout installed. Connect the Cloudflare Worker URL to enable live and historical data.";return;}
+  status.textContent=date?"Loading shop for "+date+"…":"Loading today's Item Shop…";content.innerHTML="";
+  try{
+   const url=new URL(WORKER_URL.replace(/\/$/,"")+"/shop");if(date)url.searchParams.set("date",date);
+   const response=await fetch(url),payload=await response.json();if(!response.ok)throw new Error(payload.error||"Shop request failed ("+response.status+").");
+   const data=payload.data;if(!data||!Array.isArray(data.sections))throw new Error("Unexpected shop response.");
+   status.textContent=(data.stale?"Showing cached shop":"Shop loaded")+" • "+(data.shopDate||"current rotation")+" • "+(data.itemCount??0)+" listings";
+   content.innerHTML=data.sections.map(section=>'<div class="shop-section"><h3>'+esc(section.title||"Shop")+(section.upcoming?" — UPCOMING":"")+'</h3><div class="shop-items">'+(section.items||[]).map(item=>{
+    const image=item.images?.card||item.images?.render||"",price=item.price?.amount!=null?Number(item.price.amount).toLocaleString()+" "+esc(item.price.currency||"Credits"):esc(item.price?.label||"—");
+    const paint=item.paint?.name?'<br><span class="shop-paint" style="background:'+esc(item.paint.color||"#aaa")+'"></span>'+esc(item.paint.name):"";
+    return '<article class="shop-item" style="--rarity:'+esc(item.rarity?.color||"#7ba9bf")+'">'+(item.badge?'<span class="shop-item-badge">'+esc(item.badge)+'</span>':"")+(image?'<img loading="lazy" src="'+esc(image)+'" alt="'+esc(item.name)+'">':'<div style="height:145px;display:grid;place-items:center;color:#789">NO IMAGE</div>')+'<div class="shop-item-copy"><div class="shop-item-name">'+esc(item.name)+'</div><div class="shop-item-meta">'+esc(item.type||"")+paint+'</div><div class="shop-item-price">'+price+'</div></div></article>';
+   }).join("")+'</div></div>').join("")||'<p class="lead">No shop listings were returned for this date.</p>';
+   if(date&&data.exact===false)status.textContent+=" • No new rotation that day; showing the previous recorded shop.";
+  }catch(error){status.textContent=error.message||"Unable to load shop.";}
+ }
+ document.getElementById("shop-today")?.addEventListener("click",()=>{dateInput.value="";load(null);});
+ document.getElementById("shop-load-date")?.addEventListener("click",()=>{if(!dateInput.value){status.textContent="Choose a date first.";return;}load(dateInput.value);});
+ dateInput?.setAttribute("max",localDate());load(null);
+})();
+</script>
 </body>
 </html>
