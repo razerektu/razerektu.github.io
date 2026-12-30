@@ -41,7 +41,7 @@ export default {
         try { body = await request.json(); } catch {}
         const visitor = String(body.visitor || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 64);
         if (!visitor) return json({ error: { code: "invalid_visitor", message: "A visitor ID is required." } }, 400);
-        await env.SITE_STATS.put("active:" + visitor, String(Date.now()), { expirationTtl: 120 });
+        await env.SITE_STATS.put("active:" + visitor, String(Date.now()), { expirationTtl: 3900 });
         return json({ ok: true });
       }
       if (request.method !== "GET") return json({ error: { code: "method_not_allowed", message: "Use GET." } }, 405);
