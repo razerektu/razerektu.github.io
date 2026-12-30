@@ -109,7 +109,7 @@ export default {
 
     const headers = {
       "Accept": "application/json",
-      "User-Agent": "RaZeRektU-ItemShop/1.0"
+      "User-Agent": "RaZeIsHere-ItemShop/1.0"
     };
     if (env.ITEMSHOP_API_KEY) {
       headers.Authorization = "Bearer " + env.ITEMSHOP_API_KEY;
