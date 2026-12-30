@@ -3,7 +3,7 @@ const GAME = "rocket-league";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Cache-Control": "no-store"
 };
@@ -25,6 +25,34 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    if (url.pathname === "/stats/view" || url.pathname === "/stats/ping" || url.pathname === "/stats") {
+      if (!env.SITE_STATS) return json({ error: { code: "stats_not_configured", message: "Add a SITE_STATS KV namespace binding in Cloudflare." } }, 503);
+      if (url.pathname === "/stats/view") {
+        if (request.method !== "POST") return json({ error: { code: "method_not_allowed", message: "Use POST." } }, 405);
+        const total = Number(await env.SITE_STATS.get("total-views") || 0) + 1;
+        await env.SITE_STATS.put("total-views", String(total));
+        return json({ totalViews: total });
+      }
+      if (url.pathname === "/stats/ping") {
+        if (request.method !== "POST") return json({ error: { code: "method_not_allowed", message: "Use POST." } }, 405);
+        let body = {};
+        try { body = await request.json(); } catch {}
+        const visitor = String(body.visitor || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 64);
+        if (!visitor) return json({ error: { code: "invalid_visitor", message: "A visitor ID is required." } }, 400);
+        await env.SITE_STATS.put("active:" + visitor, String(Date.now()), { expirationTtl: 120 });
+        return json({ ok: true });
+      }
+      if (request.method !== "GET") return json({ error: { code: "method_not_allowed", message: "Use GET." } }, 405);
+      const totalViews = Number(await env.SITE_STATS.get("total-views") || 0);
+      let activeVisitors = 0, cursor;
+      do {
+        const page = await env.SITE_STATS.list({ prefix: "active:", cursor, limit: 1000 });
+        activeVisitors += page.keys.length;
+        cursor = page.list_complete ? undefined : page.cursor;
+      } while (cursor);
+      return json({ totalViews, activeVisitors });
     }
 
     if (request.method !== "GET") {
