@@ -305,6 +305,10 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 .bot-copy-panel.is-current{opacity:1;transform:translate3d(0,0,0);z-index:2}
 .bot-copy-panel.is-next{opacity:0;transform:translate3d(0,14px,0);z-index:1}
 .bot-copy-panel.is-exit{opacity:0;transform:translate3d(-14px,0,0);z-index:3}
+.bot-card-stage img.is-next.from-left{transform:translate3d(-68px,0,0)}
+.bot-card-stage img.is-exit.to-right{transform:translate3d(68px,0,0)}
+.bot-copy-panel.is-next.from-left{transform:translate3d(0,-14px,0)}
+.bot-copy-panel.is-exit.to-right{transform:translate3d(14px,0,0)}
 .bot-copy h3{font-family:'Bitsumishi','DESIGNER',Orbitron,sans-serif!important;font-size:34px;margin:12px 0}
 .bot-copy p{color:#a8bacb;font-size:18px;max-width:650px}
 .bot-line{font-family:'Bitsumishi','DESIGNER',Orbitron,sans-serif!important;color:#35d7ff!important;letter-spacing:0}
@@ -576,7 +580,7 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   const cardA = stage.querySelector('.is-current');
   const cardB = stage.querySelector('.is-next');
   function updatePosition(){if(position) position.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')}
-  async function go(next){
+  async function go(next,direction=1){
     if(next===current || animating) return false;
     animating = true;
     arrows.forEach(button=>button.disabled=true);
@@ -600,21 +604,23 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
     }
     incomingCard.src = d.img;
     incomingCard.alt = `${d.name} RLBS character card`;
-    incomingCard.className='is-next';
+    incomingCard.className=direction<0?'is-next from-left':'is-next';
     void incomingCard.offsetWidth;
-    incomingCard.classList.remove('is-next');
+    incomingCard.classList.remove('is-next','from-left');
     incomingCard.classList.add('is-current');
     outgoingCard.classList.remove('is-current');
     outgoingCard.classList.add('is-exit');
+    if(direction<0) outgoingCard.classList.add('to-right');
     const incomingCopy = copyA.classList.contains('is-current') ? copyB : copyA;
     const outgoingCopy = copyA.classList.contains('is-current') ? copyA : copyB;
     renderCopy(incomingCopy,d);
-    incomingCopy.className='bot-copy-panel is-next';
+    incomingCopy.className=direction<0?'bot-copy-panel is-next from-left':'bot-copy-panel is-next';
     void incomingCopy.offsetWidth;
-    incomingCopy.classList.remove('is-next');
+    incomingCopy.classList.remove('is-next','from-left');
     incomingCopy.classList.add('is-current');
     outgoingCopy.classList.remove('is-current');
     outgoingCopy.classList.add('is-exit');
+    if(direction<0) outgoingCopy.classList.add('to-right');
     current=next;
     updatePosition();
     setTimeout(()=>{
