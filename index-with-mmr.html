@@ -527,7 +527,7 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 
 <script id="raze-itemshop-script">
 (()=>{
- const WORKER_URL="https://YOUR-ITEMSHOP-WORKER.workers.dev";
+ const WORKER_URL="https://raze-itemshop-api.razerektu.workers.dev";
  const status=document.getElementById("shop-status"),content=document.getElementById("shop-content"),dateInput=document.getElementById("shop-date");
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const localDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -538,7 +538,7 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
    const url=new URL(WORKER_URL.replace(/\/$/,"")+"/shop");if(date)url.searchParams.set("date",date);
    const response=await fetch(url),payload=await response.json();if(!response.ok)throw new Error(payload.error||"Shop request failed ("+response.status+").");
    const data=payload.data;if(!data||!Array.isArray(data.sections))throw new Error("Unexpected shop response.");
-   status.textContent=(data.stale?"Showing cached shop":"Shop loaded")+" • "+(data.shopDate||"current rotation")+" • "+(data.itemCount??0)+" listings";
+   status.textContent=(data.stale?"Showing cached shop":"Shop loaded")+" • "+(data.shopDate||"current rotation")+" • "+(data.itemCount??data.sections.reduce((n,s)=>n+(s.items?.length||0),0))+" listings";
    content.innerHTML=data.sections.map(section=>'<div class="shop-section"><h3>'+esc(section.title||"Shop")+(section.upcoming?" — UPCOMING":"")+'</h3><div class="shop-items">'+(section.items||[]).map(item=>{
     const image=item.images?.card||item.images?.render||"",price=item.price?.amount!=null?Number(item.price.amount).toLocaleString()+" "+esc(item.price.currency||"Credits"):esc(item.price?.label||"—");
     const paint=item.paint?.name?'<br><span class="shop-paint" style="background:'+esc(item.paint.color||"#aaa")+'"></span>'+esc(item.paint.name):"";
