@@ -296,12 +296,12 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 .bot-card-arrow:hover,.bot-card-arrow:focus-visible{border-color:#00e5ff;background:rgba(0,229,255,.2);box-shadow:0 0 18px rgba(0,229,255,.2);transform:translateY(-1px);outline:none}
 .bot-card-arrow:active{transform:translateY(1px)}
 .bot-card-position{min-width:62px;text-align:center;color:#8daabd;font:700 12px Rajdhani,'Segoe UI',sans-serif;letter-spacing:.16em;font-variant-numeric:tabular-nums}
-.bot-card-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 28px rgba(48,112,255,.18));transition:transform .82s cubic-bezier(.22,.8,.24,1),opacity .82s ease;will-change:transform,opacity}
+.bot-card-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 28px rgba(48,112,255,.18));transition:transform .38s cubic-bezier(.22,.8,.24,1),opacity .38s ease;will-change:transform,opacity}
 .bot-card-stage img.is-current{opacity:1;transform:translate3d(0,0,0);z-index:2}
 .bot-card-stage img.is-next{opacity:0;transform:translate3d(68px,0,0);z-index:1}
 .bot-card-stage img.is-exit{opacity:0;transform:translate3d(-68px,0,0);z-index:3}
 .bot-copy{position:relative;min-height:250px;display:flex;flex-direction:column;justify-content:center}
-.bot-copy-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:transform .56s cubic-bezier(.22,.8,.24,1),opacity .56s ease;will-change:transform,opacity}
+.bot-copy-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:transform .32s cubic-bezier(.22,.8,.24,1),opacity .32s ease;will-change:transform,opacity}
 .bot-copy-panel.is-current{opacity:1;transform:translate3d(0,0,0);z-index:2}
 .bot-copy-panel.is-next{opacity:0;transform:translate3d(0,14px,0);z-index:1}
 .bot-copy-panel.is-exit{opacity:0;transform:translate3d(-14px,0,0);z-index:3}
@@ -557,52 +557,69 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   const cardA = stage.querySelector('.is-current');
   const cardB = stage.querySelector('.is-next');
   let current = 0, timer, animating = false;
-  const transitionLockMs = 950;
   let copyA = copy.querySelector('.bot-copy-panel.is-current');
   let copyB = copy.querySelector('.bot-copy-panel.is-next');
   const renderCopy = (el, d) => {
     el.innerHTML = `<span class="tag">${d.tag}</span><h3>${d.name}</h3><p>${d.desc}</p><p class="bot-collection-note">Each bot gets a custom player card for you to collect after they complete their first season!</p><p class="bot-line">${d.line}</p>`;
   };
   renderCopy(copyA,cards[0]);
-  function go(next){
+  const position = root.querySelector('.bot-card-position');
+  const arrows = root.querySelectorAll('.bot-card-arrow');
+  const cardA = stage.querySelector('.is-current');
+  const cardB = stage.querySelector('.is-next');
+  function updatePosition(){if(position) position.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')}
+  async function go(next){
     if(next===current || animating) return false;
     animating = true;
     arrows.forEach(button=>button.disabled=true);
-    setTimeout(()=>{
-      animating = false;
-      arrows.forEach(button=>button.disabled=false);
-    },transitionLockMs);
     const d=cards[next];
-    // Card and text intentionally use different transition timing/direction.
     const incomingCard = cardA.classList.contains('is-current') ? cardB : cardA;
     const outgoingCard = cardA.classList.contains('is-current') ? cardA : cardB;
-    incomingCard.src=d.img; incomingCard.alt=`${d.name} RLBS character card`;
+    // Preload before changing visibility so a slow image request cannot leave the card stage blank.
+    const preload = new Image();
+    preload.src = d.img;
+    try {
+      if (preload.decode) await preload.decode();
+      else await new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject;});
+    } catch (error) {
+      console.warn('RLBS card failed to load:', d.img, error);
+      animating = false;
+      arrows.forEach(button=>button.disabled=false);
+      return false;
+    }
+    incomingCard.src = d.img;
+    incomingCard.alt = `${d.name} RLBS character card`;
     incomingCard.className='is-next';
     void incomingCard.offsetWidth;
-    incomingCard.classList.remove('is-next'); incomingCard.classList.add('is-current');
-    outgoingCard.classList.remove('is-current'); outgoingCard.classList.add('is-exit');
-    setTimeout(()=>{outgoingCard.className='is-next';},840);
+    incomingCard.classList.remove('is-next');
+    incomingCard.classList.add('is-current');
+    outgoingCard.classList.remove('is-current');
+    outgoingCard.classList.add('is-exit');
     const incomingCopy = copyA.classList.contains('is-current') ? copyB : copyA;
     const outgoingCopy = copyA.classList.contains('is-current') ? copyA : copyB;
-    renderCopy(incomingCopy,d); incomingCopy.className='bot-copy-panel is-next';
+    renderCopy(incomingCopy,d);
+    incomingCopy.className='bot-copy-panel is-next';
     void incomingCopy.offsetWidth;
-    setTimeout(()=>{incomingCopy.classList.remove('is-next'); incomingCopy.classList.add('is-current');},120);
-    setTimeout(()=>{outgoingCopy.classList.remove('is-current'); outgoingCopy.classList.add('is-exit');},40);
-    setTimeout(()=>{outgoingCopy.className='bot-copy-panel is-next';},620);
+    incomingCopy.classList.remove('is-next');
+    incomingCopy.classList.add('is-current');
+    outgoingCopy.classList.remove('is-current');
+    outgoingCopy.classList.add('is-exit');
     current=next;
+    updatePosition();
+    setTimeout(()=>{
+      outgoingCard.className='is-next';
+      outgoingCopy.className='bot-copy-panel is-next';
+      animating = false;
+      arrows.forEach(button=>button.disabled=false);
+    },430);
     return true;
   }
-  const position = root.querySelector('.bot-card-position');
-  const arrows = root.querySelectorAll('.bot-card-arrow');
-  function updatePosition(){if(position) position.textContent=String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')}
-  function schedule(){clearInterval(timer); timer=setInterval(()=>{go((current+1)%cards.length);updatePosition()},6200)}
-  arrows.forEach(button=>button.addEventListener('click',()=>{
+  function schedule(){clearInterval(timer); timer=setInterval(()=>{go((current+1)%cards.length);},6200)}
+  arrows.forEach(button=>button.addEventListener('click',async()=>{
     clearInterval(timer);
     const direction=Number(button.dataset.direction)||1;
-    if(go((current+direction+cards.length)%cards.length)){
-      updatePosition();
-      schedule();
-    }
+    const changed=await go((current+direction+cards.length)%cards.length);
+    if(changed) schedule();
   }));
   root.addEventListener('mouseenter',()=>clearInterval(timer));
   root.addEventListener('mouseleave',schedule);
