@@ -12,7 +12,7 @@ html,body{margin:0;padding:0;background:#030507;overflow:hidden}
 </style>
 </head>
 <body>
-<iframe id="site" src="index-with-mmr.html?v=20261230-audit1" title="RaZeRektU Website"></iframe>
+<iframe id="site" src="index-with-mmr.html?v=20261230-audit2" title="RaZeRektU Website"></iframe>
 <script>
 const iframe=document.getElementById('site');
 iframe.addEventListener('load',()=>{
@@ -367,11 +367,15 @@ iframe.addEventListener('load',()=>{
       left.className='ranks-car ranks-car-left';
       left.src='hero-car-left.png';
       left.alt='';
+      left.loading='lazy';
+      left.decoding='async';
       left.setAttribute('aria-hidden','true');
       const right=d.createElement('img');
       right.className='ranks-car ranks-car-right';
       right.src='hero-car-right.png';
       right.alt='';
+      right.loading='lazy';
+      right.decoding='async';
       right.setAttribute('aria-hidden','true');
       ranksSection.prepend(left,right);
     }
