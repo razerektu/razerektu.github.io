@@ -499,51 +499,6 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   schedule();
 })();
 </script>
-  <script>
-document.addEventListener("DOMContentLoaded", async () => {
-  try {
-    const response = await fetch("ranks.json?t=" + Date.now());
-
-    if (!response.ok) {
-      throw new Error("Could not load ranks.json");
-    }
-
-    const data = await response.json();
-    const ranks = data.ranks || data;
-
-    const rankMap = {
-      "rank-1v1": "1v1",
-      "rank-2v2": "2v2",
-      "rank-3v3": "3v3",
-      "rank-hoops": "Hoops",
-      "rank-rumble": "Rumble",
-      "rank-dropshot": "Dropshot",
-      "rank-snow-day": "Snow Day",
-      "rank-4v4": "4v4 Quads"
-    };
-
-    for (const [id, mode] of Object.entries(rankMap)) {
-      const element = document.getElementById(id);
-      const mmrElement = document.getElementById(id.replace("rank-", "mmr-"));
-      const entry = ranks[mode];
-
-      const rank = typeof entry === "string" ? entry : entry?.rank;
-      const mmr = typeof entry === "object" ? entry?.mmr : null;
-
-      if (element && rank) {
-        element.textContent = rank;
-      }
-
-      if (mmrElement && mmr !== null && mmr !== undefined) {
-        mmrElement.textContent = Number(mmr).toLocaleString();
-      }
-    }
-
-  } catch (error) {
-    console.error("Rocket League rank update failed:", error);
-  }
-});
-</script>
 
 </body>
 </html>
