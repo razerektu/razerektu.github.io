@@ -649,8 +649,8 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   if(WORKER_URL.includes("YOUR-ITEMSHOP-WORKER")){status.textContent="Shop layout installed. Connect the Cloudflare Worker URL to enable live and historical data.";return;}
   status.textContent=date?"Loading shop for "+date+"…":"Loading today's Item Shop…";content.innerHTML="";
   try{
-   const url=new URL(WORKER_URL.replace(/\/$/,"")+"/shop");if(date)url.searchParams.set("date",date);
-   const response=await fetch(url),payload=await response.json();if(!response.ok)throw new Error(payload.error?.message||payload.message||"Shop request failed ("+response.status+").");
+   const url=new URL(WORKER_URL.replace(/\/$/,"")+"/shop");if(date)url.searchParams.set("date",date);else url.searchParams.set("refresh","1");
+   const response=await fetch(url,{cache:"no-store"}),payload=await response.json();if(!response.ok)throw new Error(payload.error?.message||payload.message||"Shop request failed ("+response.status+").");
    const data=payload.data;if(!data||!Array.isArray(data.sections))throw new Error("Unexpected shop response.");
    status.textContent=(data.stale?"Showing cached shop":"Shop loaded")+" • "+(data.shopDate||"current rotation")+" • "+(data.itemCount??data.sections.reduce((n,s)=>n+(s.items?.length||0),0))+" listings";
    content.innerHTML=data.sections.map(section=>'<div class="shop-section"><h3>'+esc(section.title||"Shop")+(section.upcoming?" — UPCOMING":"")+'</h3><div class="shop-items">'+(section.items||[]).map(item=>{
