@@ -99,7 +99,9 @@ export default {
 
     const cache = caches.default;
     const forceRefresh = url.searchParams.get("refresh") === "1";
-    const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+    const cacheUrl = new URL(url);
+    cacheUrl.searchParams.delete("refresh");
+    const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
     if (!forceRefresh) {
       const cached = await cache.match(cacheKey);
       if (cached) return new Response(cached.body, cached);
