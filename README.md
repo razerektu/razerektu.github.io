@@ -1,4 +1,4 @@
-# RaZeRektU Website — v2
+# RaZeIsHere Website — v2
 
 Upload the entire folder contents so the structure remains:
 - index.html
