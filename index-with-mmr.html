@@ -11,6 +11,8 @@
 <meta property="og:description" content="Rocket League creator, streamer, and founder and host of Rocket League Bot Series (RLBS).">
 <meta property="og:type" content="website">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
 @font-face {
   font-family: 'Bitsumishi';
   src: url('BITSUMIS.TTF') format('truetype');
@@ -18,7 +20,7 @@
 }
 
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
 :root{--bg:#030507;--panel:#080d14;--panel2:#0c1420;--line:#193247;--cyan:#00e5ff;--blue:#4f86ff;--ice:#dff6ff;--text:#f5fbff;--muted:#8ea3b7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#030507;color:var(--text);font-family:Rajdhani,Segoe UI,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
@@ -429,8 +431,8 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
       </div>
 
       <div class="rlbs-video-wrap">
-        <video class="rlbs-video" src="rlbs-360-web.mp4" poster="rlbs-poster.jpg"
-               autoplay muted loop playsinline preload="metadata"></video>
+        <video class="rlbs-video" data-src="rlbs-360-web.mp4" poster="rlbs-poster.jpg"
+               autoplay muted loop playsinline preload="none"></video>
         <div class="video-scanline" aria-hidden="true"></div>
       </div>
     </div>
@@ -680,6 +682,19 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
  setInterval(ping,45000);
  setInterval(refresh,20000);
 })();
+<script id="raze-video-loader">
+(()=> {
+ const video=document.querySelector('.rlbs-video[data-src]');
+ if(!video)return;
+ const load=()=>{if(video.dataset.loaded)return;video.dataset.loaded='true';video.src=video.dataset.src;video.load();const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{});};
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){load();observer.disconnect();}
+  },{rootMargin:'300px 0px'});
+  observer.observe(video);
+ }else{load();}
+})();
+</script>
 </script>
 </body>
 </html>
