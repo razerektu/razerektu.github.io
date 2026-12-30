@@ -556,7 +556,8 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   ];
   const cardA = stage.querySelector('.is-current');
   const cardB = stage.querySelector('.is-next');
-  let current = 0, timer;
+  let current = 0, timer, animating = false;
+  const transitionLockMs = 950;
   let copyA = copy.querySelector('.bot-copy-panel.is-current');
   let copyB = copy.querySelector('.bot-copy-panel.is-next');
   const renderCopy = (el, d) => {
@@ -564,7 +565,13 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   };
   renderCopy(copyA,cards[0]);
   function go(next){
-    if(next===current) return;
+    if(next===current || animating) return false;
+    animating = true;
+    arrows.forEach(button=>button.disabled=true);
+    setTimeout(()=>{
+      animating = false;
+      arrows.forEach(button=>button.disabled=false);
+    },transitionLockMs);
     const d=cards[next];
     // Card and text intentionally use different transition timing/direction.
     const incomingCard = cardA.classList.contains('is-current') ? cardB : cardA;
@@ -583,6 +590,7 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
     setTimeout(()=>{outgoingCopy.classList.remove('is-current'); outgoingCopy.classList.add('is-exit');},40);
     setTimeout(()=>{outgoingCopy.className='bot-copy-panel is-next';},620);
     current=next;
+    return true;
   }
   const position = root.querySelector('.bot-card-position');
   const arrows = root.querySelectorAll('.bot-card-arrow');
@@ -591,9 +599,10 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   arrows.forEach(button=>button.addEventListener('click',()=>{
     clearInterval(timer);
     const direction=Number(button.dataset.direction)||1;
-    go((current+direction+cards.length)%cards.length);
-    updatePosition();
-    schedule();
+    if(go((current+direction+cards.length)%cards.length)){
+      updatePosition();
+      schedule();
+    }
   }));
   root.addEventListener('mouseenter',()=>clearInterval(timer));
   root.addEventListener('mouseleave',schedule);
