@@ -6,7 +6,7 @@
 <title>RaZeRektU</title>
 <style>
 html,body{margin:0;padding:0;background:#030507;overflow:hidden}
-#site{display:block;width:100%;height:100vh;border:0}
+#site{display:block;width:100%;height:100vh;border:0;visibility:hidden;opacity:0;transition:opacity .18s ease}
 </style>
 </head>
 <body>
@@ -485,6 +485,10 @@ iframe.addEventListener('load',()=>{
     fixLinks();
     fixBotAndStrayText();
   }).observe(d.body,{subtree:true,childList:true,characterData:true});
+
+  /* Reveal only after the parent-page visual overrides and enhancements are applied. */
+  iframe.style.visibility='visible';
+  requestAnimationFrame(()=>{iframe.style.opacity='1';});
 });
 </script>
 </body>
