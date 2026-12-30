@@ -635,7 +635,7 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
   arrows.forEach(button=>button.addEventListener('click',async()=>{
     clearInterval(timer);
     const direction=Number(button.dataset.direction)||1;
-    const changed=await go((current+direction+cards.length)%cards.length);
+    const changed=await go((current+direction+cards.length)%cards.length,direction);
     if(changed) schedule();
   }));
   root.addEventListener('mouseenter',()=>clearInterval(timer));
