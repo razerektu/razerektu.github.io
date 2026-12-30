@@ -26,7 +26,7 @@ html,body{margin:0;padding:0;background:#030507;overflow:hidden}
 </style>
 </head>
 <body>
-<iframe id="site" src="index-with-mmr.html?v=20261230-audit7" title="RaZeRektU Website"></iframe>
+<iframe id="site" src="index-with-mmr.html?v=20261230-audit8" title="RaZeRektU Website"></iframe>
 <script>
 const iframe=document.getElementById('site');
 iframe.addEventListener('load',()=>{
@@ -230,6 +230,46 @@ iframe.addEventListener('load',()=>{
       transform:translateY(-3px)!important;
       box-shadow:0 0 38px rgba(0,229,255,.38)!important;
     }
+    .hero-scroll-cue{
+      position:absolute!important;
+      left:50%!important;
+      bottom:22px!important;
+      transform:translateX(-50%)!important;
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:center!important;
+      gap:5px!important;
+      color:#dff8ff!important;
+      text-decoration:none!important;
+      opacity:.82!important;
+      z-index:5!important;
+      animation:raze-scroll-bob 1.8s ease-in-out infinite!important;
+      filter:drop-shadow(0 0 8px rgba(0,205,255,.55))!important;
+    }
+    .hero-scroll-cue svg{
+      width:34px!important;
+      height:34px!important;
+      overflow:visible!important;
+    }
+    .hero-scroll-cue path{
+      fill:none!important;
+      stroke:currentColor!important;
+      stroke-width:2.4!important;
+      stroke-linecap:round!important;
+      stroke-linejoin:round!important;
+    }
+    .hero-scroll-cue:focus-visible{
+      outline:2px solid #00e5ff!important;
+      outline-offset:7px!important;
+      border-radius:6px!important;
+    }
+    @keyframes raze-scroll-bob{
+      0%,100%{translate:0 0;opacity:.62}
+      50%{translate:0 8px;opacity:1}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-scroll-cue{animation:none!important}
+    }
     @media(max-width:700px){
       .hero{min-height:calc(100svh - 76px)!important;padding:56px 0!important}
       .hero h1{font-size:clamp(44px,12vw,68px)!important}
@@ -320,6 +360,14 @@ iframe.addEventListener('load',()=>{
       hero.querySelector('.hero-content')?.appendChild(community);
     }
     community.innerHTML='<h2 class="hero-community-title">This is my community.</h2><a class="hero-community-button" href="https://discord.gg/Z4XRezmNnN" target="_blank" rel="noopener">JOIN THE DISCORD</a>';
+    if(!hero.querySelector('.hero-scroll-cue')){
+      const cue=d.createElement('a');
+      cue.className='hero-scroll-cue';
+      cue.href='#rocketleague';
+      cue.setAttribute('aria-label','Scroll to explore the site');
+      cue.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>';
+      hero.appendChild(cue);
+    }
   }
 
   /* Rocket League profile: inward-facing cars over the Tron City environment */
