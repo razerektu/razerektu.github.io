@@ -98,9 +98,12 @@ export default {
     }
 
     const cache = caches.default;
-    const cacheKey = new Request(url.origin + url.pathname + url.search, { method: "GET" });
-    const cached = await cache.match(cacheKey);
-    if (cached) return new Response(cached.body, cached);
+    const forceRefresh = url.searchParams.get("refresh") === "1";
+    const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+    if (!forceRefresh) {
+      const cached = await cache.match(cacheKey);
+      if (cached) return new Response(cached.body, cached);
+    }
 
     const headers = {
       "Accept": "application/json",
@@ -115,7 +118,7 @@ export default {
       const body = await upstream.text();
       const responseHeaders = new Headers(CORS_HEADERS);
       responseHeaders.set("Content-Type", upstream.headers.get("Content-Type") || "application/json; charset=utf-8");
-      responseHeaders.set("Cache-Control", "public, max-age=" + cacheSeconds);
+      responseHeaders.set("Cache-Control", forceRefresh ? "no-store" : "public, max-age=" + cacheSeconds);
       const etag = upstream.headers.get("ETag");
       if (etag) responseHeaders.set("ETag", etag);
       const retryAfter = upstream.headers.get("Retry-After");
@@ -126,7 +129,7 @@ export default {
         headers: responseHeaders
       });
 
-      if (upstream.ok) {
+      if (upstream.ok && !forceRefresh) {
         ctx.waitUntil(cache.put(cacheKey, response.clone()));
       }
       return response;
