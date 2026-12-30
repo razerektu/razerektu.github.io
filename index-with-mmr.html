@@ -584,10 +584,13 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
     const outgoingCard = cardA.classList.contains('is-current') ? cardA : cardB;
     // Preload before changing visibility so a slow image request cannot leave the card stage blank.
     const preload = new Image();
-    preload.src = d.img;
     try {
-      if (preload.decode) await preload.decode();
-      else await new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject;});
+      await new Promise((resolve,reject)=>{
+        preload.onload=()=>resolve();
+        preload.onerror=()=>reject(new Error('Image failed to load: '+d.img));
+        preload.src=d.img;
+        if(preload.complete && preload.naturalWidth>0) resolve();
+      });
     } catch (error) {
       console.warn('RLBS card failed to load:', d.img, error);
       animating = false;
