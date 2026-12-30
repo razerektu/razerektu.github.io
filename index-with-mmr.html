@@ -503,7 +503,28 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
 <a class="social" href="https://www.tiktok.com/@razerektu" target="_blank" rel="noopener"><strong>TIKTOK</strong><p>Short-form Rocket League content</p></a>
 </div></div></section>
 
-<footer><div class="wrap">© 2026 RaZeRektU • Rocket League creator & RLBS founder • Indiana, USA</div></footer>
+<footer><div class="wrap">
+<div class="raze-traffic" aria-live="polite">
+  <div class="raze-traffic-label"><span class="raze-live-dot"></span> SITE ACTIVITY</div>
+  <div class="raze-traffic-stats">
+    <div><strong id="raze-total-views">—</strong><span>PAGE VIEWS</span></div>
+    <div><strong id="raze-active-visitors">—</strong><span>ONLINE NOW</span></div>
+  </div>
+</div>
+<div class="raze-footer-copy">© 2026 RaZeRektU • Rocket League creator & RLBS founder • Indiana, USA</div>
+</div></footer>
+<style>
+.raze-traffic{max-width:360px;margin:0 auto 22px;padding:14px 18px;border:1px solid rgba(42,202,255,.28);border-radius:10px;background:linear-gradient(135deg,rgba(5,20,32,.9),rgba(3,8,15,.88));box-shadow:0 0 22px rgba(0,174,255,.08),inset 0 0 18px rgba(0,174,255,.035);text-align:center}
+.raze-traffic-label{display:flex;align-items:center;justify-content:center;gap:8px;color:#8bdfff;font:11px/1.4 'Pirulen RG',Arial,sans-serif;letter-spacing:2px}
+.raze-live-dot{width:7px;height:7px;border-radius:50%;background:#38e8ff;box-shadow:0 0 9px #38e8ff;animation:razePulse 1.8s infinite}
+.raze-traffic-stats{display:flex;justify-content:center;gap:42px;margin-top:10px}
+.raze-traffic-stats div{display:flex;flex-direction:column;gap:3px;min-width:82px}
+.raze-traffic-stats strong{color:#e9faff;font:700 22px/1.2 'Pirulen RG',Arial,sans-serif;text-shadow:0 0 10px rgba(48,210,255,.35);font-variant-numeric:tabular-nums}
+.raze-traffic-stats span{color:#6e8a9b;font:9px/1.4 Arial,sans-serif;letter-spacing:1.5px}
+.raze-footer-copy{font-size:12px}
+@keyframes razePulse{50%{opacity:.45;box-shadow:0 0 3px #38e8ff}}
+@media(max-width:480px){.raze-traffic{max-width:290px}.raze-traffic-stats{gap:24px}}
+</style>
 <script>
 (() => {
   const root = document.querySelector('.bot-feature');
@@ -585,6 +606,23 @@ footer{padding:45px 0;color:#63788b;border-top:1px solid #10202c;font-size:14px}
  document.getElementById("shop-today")?.addEventListener("click",()=>{dateInput.value="";load(null);});
  document.getElementById("shop-load-date")?.addEventListener("click",()=>{if(!dateInput.value){status.textContent="Choose a date first.";return;}load(dateInput.value);});
  dateInput?.setAttribute("max",localDate());load(null);
+})();
+</script>
+<script id="raze-site-counter">
+(()=>{
+ const base="https://raze-itemshop-api.razerektu.workers.dev";
+ const total=document.getElementById("raze-total-views");
+ const active=document.getElementById("raze-active-visitors");
+ if(!total||!active)return;
+ let visitor;
+ try{visitor=localStorage.getItem("raze-site-visitor");if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));localStorage.setItem("raze-site-visitor",visitor);}}catch{visitor="guest-"+Math.random().toString(36).slice(2);}
+ async function post(path,body){try{await fetch(base+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});}catch{}}
+ async function refresh(){try{const r=await fetch(base+"/stats",{cache:"no-store"});if(!r.ok)throw new Error();const d=await r.json();total.textContent=Number(d.totalViews||0).toLocaleString();active.textContent=Number(d.activeVisitors||0).toLocaleString();}catch{total.textContent="—";active.textContent="—";}}
+ post("/stats/view",{});
+ const ping=()=>post("/stats/ping",{visitor});
+ ping();refresh();
+ setInterval(ping,45000);
+ setInterval(refresh,20000);
 })();
 </script>
 </body>
